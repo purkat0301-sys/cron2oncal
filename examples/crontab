@@ -1,0 +1,10 @@
+# made-up crontab for the examples
+MAILTO=ops@example.com
+CRON_TZ=Asia/Shanghai
+
+*/5 * * * *     /usr/local/bin/poll-queue
+30 4 1,15 * 5   /usr/local/bin/payroll-report --csv
+0 9 * * mon-fri /usr/local/bin/standup-reminder
+0 0 31 2 *      /usr/local/bin/never-runs
+15 3 * * *      tar czf /backup/etc-$(date +%F).tgz /etc
+0 6 * * *       /usr/local/bin/rotate --keep 7 >> /var/log/rotate.log 2>&1

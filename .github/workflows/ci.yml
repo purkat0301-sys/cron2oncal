@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -r requirements-dev.txt -e .
+      - run: python -m pytest -q
+      - name: examples are reproducible
+        run: |
+          if cron2oncal crontab examples/crontab > /tmp/crontab.out.txt; then echo 'expected exit 1'; exit 1; fi
+          diff /tmp/crontab.out.txt examples/crontab.out.txt
+          cron2oncal verify '30 4 1,15 * 5' --from 2026-11-29T10:00 -n 6 | diff - examples/verify.out.txt
+          cron2oncal units '0 3 * * *' --name backup --command 'rsync -a /data/ /mnt/b/ && echo "done"' | diff - examples/backup.units.txt
+          if cron2oncal convert '0 0 31 2 *'; then echo 'expected exit 1'; exit 1; fi

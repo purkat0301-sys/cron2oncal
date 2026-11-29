@@ -1,0 +1,7 @@
+{
+  "shots": [
+    {"output": "docs/crontab.svg", "command": ["sh", "-c", "cron2oncal crontab examples/crontab 2>&1"], "show": "cron2oncal crontab examples/crontab", "expect_exit": 1, "cols": 150},
+    {"output": "docs/verify.svg", "command": ["sh", "-c", "cron2oncal verify '30 4 1,15 * 5' --from 2026-11-29T10:00 -n 6 2>&1"], "show": "cron2oncal verify '30 4 1,15 * 5' --from 2026-11-29T10:00 -n 6", "expect_exit": 0, "cols": 100},
+    {"output": "docs/eval.svg", "command": ["sh", "-c", "sed -n '2,12p;/^\\$ python eval\\/units/,$p' docs/eval-output.txt | cut -c1-150"], "show": "python eval/oracle_eval.py 5000 ; python eval/units_verify.py 500", "expect_exit": 0, "cols": 150}
+  ]
+}

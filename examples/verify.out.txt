@@ -1,0 +1,12 @@
+cron      30 4 1,15 * 5
+OnCalendar *-*-01,15 04:30:00
+OnCalendar Fri *-*-* 04:30:00
+after Sun 2026-11-29 10:00 (clock forced to UTC, no daylight saving)
+cron rules (this tool)    systemd-analyze calendar
+Tue 2026-12-01 04:30      Tue 2026-12-01 04:30
+Fri 2026-12-04 04:30      Fri 2026-12-04 04:30
+Fri 2026-12-11 04:30      Fri 2026-12-11 04:30
+Tue 2026-12-15 04:30      Tue 2026-12-15 04:30
+Fri 2026-12-18 04:30      Fri 2026-12-18 04:30
+Fri 2026-12-25 04:30      Fri 2026-12-25 04:30
+match

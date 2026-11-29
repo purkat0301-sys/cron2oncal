@@ -1,0 +1,18 @@
+# backup.service
+[Unit]
+Description=cron job backup
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c "rsync -a /data/ /mnt/b/ && echo \"done\""
+
+# backup.timer
+[Unit]
+Description=timer for cron job backup
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
