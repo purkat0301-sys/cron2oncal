@@ -1,0 +1,27 @@
+# backup.service
+[Unit]
+Description=cron job backup
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c "rsync -a /data/ /mnt/b/ && echo \"done\""
+# Sandboxing (cron2oncal --hardening hints). Each line can break a job that relies on what it blocks.
+# PrivateTmp: own /tmp and /var/tmp, removed after the run
+#PrivateTmp=yes
+# ProtectSystem: /usr, /boot, /efi and /etc become read-only
+#ProtectSystem=full
+# ProtectHome: /home, /root and /run/user become read-only
+#ProtectHome=read-only
+# NoNewPrivileges: sudo, su and setuid programs can no longer gain privileges
+#NoNewPrivileges=yes
+
+# backup.timer
+[Unit]
+Description=timer for cron job backup
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

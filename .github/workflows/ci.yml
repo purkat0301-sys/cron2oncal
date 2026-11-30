@@ -27,4 +27,5 @@ jobs:
           diff /tmp/crontab.out.txt examples/crontab.out.txt
           cron2oncal verify '30 4 1,15 * 5' --from 2026-11-29T10:00 -n 6 | diff - examples/verify.out.txt
           cron2oncal units '0 3 * * *' --name backup --command 'rsync -a /data/ /mnt/b/ && echo "done"' | diff - examples/backup.units.txt
+          cron2oncal units '0 3 * * *' --name backup --command 'rsync -a /data/ /mnt/b/ && echo "done"' --hardening hints 2>/dev/null | diff - examples/backup.hardened.units.txt
           if cron2oncal convert '0 0 31 2 *'; then echo 'expected exit 1'; exit 1; fi
