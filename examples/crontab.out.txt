@@ -4,14 +4,18 @@ line 6: 30 4 1,15 * 5
   OnCalendar=*-*-01,15 04:30:00 Asia/Shanghai
   OnCalendar=Fri *-*-* 04:30:00 Asia/Shanghai
   warn: C001 both day-of-month and day-of-week are restricted: cron runs on days matching EITHER; a single systemd line would need BOTH, so two OnCalendar lines are written
+  info: C007 runs at most once a day; a run missed while the machine is off is skipped, as with cron. --persistent (Persistent=true) runs it once at the next boot instead
 line 7: 0 9 * * mon-fri
   OnCalendar=Mon..Fri *-*-* 09:00:00 Asia/Shanghai
   info: C006 day-of-week uses names in a list or range (mon-fri); some crontab(5) pages say that is not allowed and cron versions differ, numbers are safer
+  info: C007 runs at most once a day; a run missed while the machine is off is skipped, as with cron. --persistent (Persistent=true) runs it once at the next boot instead
 line 8: 0 0 31 2 *
   error: C003 this schedule never runs: no listed day-of-month exists in the listed months
 line 9: 15 3 * * *
   OnCalendar=*-*-* 03:15:00 Asia/Shanghai
+  info: C007 runs at most once a day; a run missed while the machine is off is skipped, as with cron. --persistent (Persistent=true) runs it once at the next boot instead
   error: the command has an unescaped %, which cron turns into a newline and standard input; convert it by hand
 line 10: 0 6 * * *
   OnCalendar=*-*-* 06:00:00 Asia/Shanghai
+  info: C007 runs at most once a day; a run missed while the machine is off is skipped, as with cron. --persistent (Persistent=true) runs it once at the next boot instead
 6 job(s), 2 not converted

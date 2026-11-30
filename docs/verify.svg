@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="607" height="334" viewBox="0 0 607 334" role="img" aria-label="Terminal screenshot: cron2oncal verify '30 4 1,15 * 5' --from 2026-11-29T10:00 -n 6">
-<metadata>readme-shots 0.1.0; output-sha256=8ac129a28e688915; command=cron2oncal verify '30 4 1,15 * 5' --from 2026-11-29T10:00 -n 6</metadata>
+<metadata>readme-shots 0.2.0; output-sha256=8ac129a28e688915; command=cron2oncal verify '30 4 1,15 * 5' --from 2026-11-29T10:00 -n 6</metadata>
 <rect width="607" height="334" rx="10" fill="#1e1e2e" stroke="#3a3a4d"/>
 <path d="M0 38 V10 a10 10 0 0 1 10 -10 H597 a10 10 0 0 1 10 10 V38 Z" fill="#2b2b3c"/>
 <circle cx="20" cy="19" r="6" fill="#ff5f56"/>

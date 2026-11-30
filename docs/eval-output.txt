@@ -37,3 +37,18 @@ $ python eval/units_verify.py 500
   unit files accepted by systemd-analyze --user verify: 375
   rejected: 0
   control, same commands with no escaping at all: 195 of 375 rejected (the judge can tell)
+
+$ python eval/verify_units_eval.py 1000
+1000 random jobs, seed 20261130, systemd-analyze --user verify
+  broken: --verify-units reports a problem: 334
+  broken: direct systemd-analyze run finds a problem: 334
+  broken: hardening hints: 85
+  broken: hardening off: 84
+  broken: hardening on: 165
+  broken: pairs: 334
+  generated: --verify-units reports a problem: 0
+  generated: direct systemd-analyze run finds a problem: 0
+  generated: hardening hints: 178
+  generated: hardening off: 162
+  generated: hardening on: 326
+  generated: pairs: 666

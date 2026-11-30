@@ -29,6 +29,21 @@ The labels for "what cron means" are therefore croniter's (independent) plus my 
 
 This is a syntax check. It cannot say that the shell receives the command unchanged; the quoting rules are covered by unit tests that encode my reading of `systemd.syntax(7)`.
 
+## 3. Whole unit pairs and `--verify-units` (0.2.0, `eval/verify_units_eval.py`)
+
+1000 random jobs (seed 20261130, run once; seed 1 with 200 jobs was the development run). Each has a command built from 12 fragments: paths in /tmp, /etc and home, `sudo`, `apt-get`, quotes, `$HOME`, `\%`. Each also has a random schedule, hardening off, `hints` or `on`, `Persistent=` on or off, a time zone or none, and an optional environment line containing `"` and `%`. The `.service` and `.timer` are checked as a pair.
+
+In a third of the pairs, one line is broken on purpose (`ProtectSystem=fulll`, `PrivateTmp=maybe`, an unknown key, hour 25 in `OnCalendar=`, `Persistent=perhaps`). The tool's wrapper (`sysd.verify_units`, which is what `--verify-units` runs) and a separate direct call of `systemd-analyze --user verify` both judge each pair.
+
+| | pairs | wrapper reports a problem | direct run finds a problem |
+|---|---:|---:|---:|
+| generated as is | 666 | 0 | 0 |
+| one line broken on purpose | 334 | 334 | 334 |
+
+Run as a normal user, so `--user` mode. As root, the system manager's checks are stricter (for example on `User=`); that was not run. systemd accepts most of the broken lines with exit code 0 and only prints "ignoring". That is why the wrapper treats any line about the files as a finding and does not rely on the exit code.
+
+What this does not show: whether a hardened job still works. `--hardening on` decides from the command text (paths in arguments, programs at command position) and that decision has only unit tests, written by me.
+
 ## What went wrong on the first runs
 
 - First oracle run (300 schedules): one converted output was rejected by systemd (`Wed/2`) and one differed in run times (the `0/26` case below). systemd does not allow a step in a weekday list; the converter now never writes one.
@@ -41,6 +56,6 @@ This is a syntax check. It cannot say that the shell receives the command unchan
 - Daylight saving. Every comparison runs with the clock in UTC; cron and systemd behave differently when the clock jumps, and this tool does not model it.
 - A real cron daemon. The day rule follows cronie's source, but nothing was run against `cron`, `cronie` or `busybox crond`.
 - Older systemd versions; the `a/d` quirk above may or may not exist in them. Time zone suffixes in `OnCalendar=` need a systemd that supports them (tested with 257).
-- The meaning of the generated commands, `Persistent=`, overlapping runs (cron starts a second copy, a oneshot service is not started again while it runs), and mail (`MAILTO`).
+- The meaning of the generated commands, whether a sandboxed (`--hardening`) job still does its work, overlapping runs (cron starts a second copy, a oneshot service is not started again while it runs), and mail (`MAILTO`).
 - Seconds fields, `@reboot`, Quartz, Kubernetes and EventBridge syntaxes.
 - Real-world crontabs: no corpus was used, only generated schedules and the made-up files in `examples/`.
